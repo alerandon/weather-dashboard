@@ -54,9 +54,14 @@ export async function GET(request: NextRequest) {
 
     // Manejo de errores de la API
     if (!response.ok) {
-      if (response.status === 404) return createErrorResponse(API_ERRORS.LOCATION_NOT_FOUND);
-      if (response.status === 429) return createErrorResponse(API_ERRORS.RATE_LIMIT_EXCEEDED);
-      return createErrorResponse({ ...API_ERRORS.WEATHER_API_ERROR, status: response.status });
+      if (response.status === 404)
+        return createErrorResponse(API_ERRORS.LOCATION_NOT_FOUND);
+      if (response.status === 429)
+        return createErrorResponse(API_ERRORS.RATE_LIMIT_EXCEEDED);
+      return createErrorResponse({
+        ...API_ERRORS.WEATHER_API_ERROR,
+        status: response.status,
+      });
     }
 
     const data = await response.json();
