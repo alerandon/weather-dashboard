@@ -52,7 +52,7 @@ El proyecto sigue la estructura recomendada para aplicaciones Next.js con el App
 
 ## Fuente de Datos (API)
 
--   **API Elegida:** [Visual Crossing - Timeline Weather API](https://www.visualcrossing.com/weather-api)
+-   **API Elegida:** [Visual Crossing - Timeline Weather API](https://www.visualcrossing.com/resources/documentation/weather-api/timeline-weather-api/)
 -   **Endpoint Interno:** `/api/weather`
 
 La aplicación utiliza un Route Handler de Next.js en `/api/weather` que actúa como un proxy para la API de Visual Crossing. Esto permite ocultar la clave de la API del lado del cliente y manejar la lógica de obtención de datos en el servidor.
@@ -111,9 +111,10 @@ En el backend, se realizan varias transformaciones sobre los datos brutos obteni
 
 1. Se ha decidido manejar Visual Crossing para el consumo de API, dado a que su limite gratuito es bastante generoso en comparación a otras alternativas.
 2. Se usa biome.js para el formateo, siendo más efectivo y simple de manejar que el combo de **ESLint + Prettier**, hasta ahora a nivel personal no he conseguido configurar el formateo automático a la hora de guardar como lo hacía con Prettier, pero es una nueva opción bastante prometedora.
+3. Se decidio manejar el uso de las rutas API dentro de Next.js debido a la simpleza de esta implementación, más para lo que se necesitaba realizar. En un caso de uso real tendría sus limitaciones, frente a un backend propio como Express por ejemplo.
 
 ## Uso de IA en el Proyecto
 
-1. Manejo de errores del endpoint /api/weather
+1. Manejo de errores del endpoint `/api/weather`
 2. Vista del dashboard con su UI/UX y manejo de data
-3. Generación del archivo README.md
+3. Generación del archivo `README.md`
