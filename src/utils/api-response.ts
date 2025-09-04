@@ -50,8 +50,8 @@ export function createErrorResponse(error: ApiError) {
       error: {
         code: error.code,
         message: error.message,
-      }
+      },
     },
-    { status: error.status }
+    { status: error.status },
   );
 }
